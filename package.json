@@ -1,0 +1,11 @@
+{
+  "name": "carte-des-taux",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Carte mondiale des taux directeurs et des taux d'État",
+  "type": "module",
+  "scripts": {
+    "maj": "node scripts/mise-a-jour.mjs",
+    "start": "node scripts/serveur.mjs"
+  }
+}

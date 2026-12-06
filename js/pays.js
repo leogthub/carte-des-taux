@@ -1,0 +1,60 @@
+// Liste des pays et zones affichés sur la carte.
+// code : code de la BRI (XM = zone euro). iso : code numérique des pays sur la carte.
+// fred10 : identifiant FRED du taux d'État à 10 ans (quand il existe gratuitement).
+
+export const ZONE_EURO = ["040", "056", "100", "191", "196", "233", "246", "250", "276", "300", "372", "380",
+  "428", "440", "442", "470", "528", "620", "703", "705", "724"];
+
+export const PAYS = {
+  XM: { nom: "Zone euro", banque: "BCE", iso: ZONE_EURO, principal: true },
+  US: { nom: "États-Unis", banque: "Fed", iso: ["840"], principal: true },
+  GB: { nom: "Royaume-Uni", banque: "Banque d'Angleterre", iso: ["826"], fred10: "IRLTLT01GBM156N", principal: true },
+  CH: { nom: "Suisse", banque: "BNS", iso: ["756"], fred10: "IRLTLT01CHM156N", principal: true },
+  JP: { nom: "Japon", banque: "Banque du Japon", iso: ["392"], fred10: "IRLTLT01JPM156N", principal: true },
+  CA: { nom: "Canada", banque: "Banque du Canada", iso: ["124"], fred10: "IRLTLT01CAM156N", principal: true },
+  AU: { nom: "Australie", banque: "RBA", iso: ["036"], fred10: "IRLTLT01AUM156N", principal: true },
+  CN: { nom: "Chine", banque: "Banque populaire de Chine", iso: ["156"], principal: true },
+  IN: { nom: "Inde", banque: "RBI", iso: ["356"], fred10: "INDIRLTLT01STM", principal: true },
+  BR: { nom: "Brésil", banque: "Banque centrale du Brésil", iso: ["076"], principal: true },
+  NO: { nom: "Norvège", banque: "Norges Bank", iso: ["578"], fred10: "IRLTLT01NOM156N" },
+  SE: { nom: "Suède", banque: "Riksbank", iso: ["752"], fred10: "IRLTLT01SEM156N" },
+  DK: { nom: "Danemark", banque: "Danmarks Nationalbank", iso: ["208"], fred10: "IRLTLT01DKM156N" },
+  IS: { nom: "Islande", banque: "Banque centrale d'Islande", iso: ["352"] },
+  PL: { nom: "Pologne", banque: "NBP", iso: ["616"], fred10: "IRLTLT01PLM156N" },
+  CZ: { nom: "Tchéquie", banque: "CNB", iso: ["203"], fred10: "IRLTLT01CZM156N" },
+  HU: { nom: "Hongrie", banque: "MNB", iso: ["348"], fred10: "IRLTLT01HUM156N" },
+  RO: { nom: "Roumanie", banque: "BNR", iso: ["642"] },
+  RS: { nom: "Serbie", banque: "NBS", iso: ["688"] },
+  MK: { nom: "Macédoine du Nord", banque: "NBRNM", iso: ["807"] },
+  TR: { nom: "Turquie", banque: "CBRT", iso: ["792"] },
+  RU: { nom: "Russie", banque: "Banque de Russie", iso: ["643"] },
+  IL: { nom: "Israël", banque: "Banque d'Israël", iso: ["376"], fred10: "IRLTLT01ILM156N" },
+  SA: { nom: "Arabie saoudite", banque: "SAMA", iso: ["682"] },
+  KW: { nom: "Koweït", banque: "CBK", iso: ["414"] },
+  MA: { nom: "Maroc", banque: "Bank Al-Maghrib", iso: ["504"] },
+  ZA: { nom: "Afrique du Sud", banque: "SARB", iso: ["710"], fred10: "IRLTLT01ZAM156N" },
+  MX: { nom: "Mexique", banque: "Banxico", iso: ["484"], fred10: "IRLTLT01MXM156N" },
+  CL: { nom: "Chili", banque: "BCCh", iso: ["152"], fred10: "IRLTLT01CLM156N" },
+  CO: { nom: "Colombie", banque: "BanRep", iso: ["170"] },
+  PE: { nom: "Pérou", banque: "BCRP", iso: ["604"] },
+  AR: { nom: "Argentine", banque: "BCRA", iso: ["032"] },
+  KR: { nom: "Corée du Sud", banque: "Banque de Corée", iso: ["410"], fred10: "IRLTLT01KRM156N" },
+  HK: { nom: "Hong Kong", banque: "HKMA", iso: ["344"] },
+  ID: { nom: "Indonésie", banque: "Bank Indonesia", iso: ["360"] },
+  MY: { nom: "Malaisie", banque: "BNM", iso: ["458"] },
+  PH: { nom: "Philippines", banque: "BSP", iso: ["608"] },
+  TH: { nom: "Thaïlande", banque: "Banque de Thaïlande", iso: ["764"] },
+  NZ: { nom: "Nouvelle-Zélande", banque: "RBNZ", iso: ["554"], fred10: "IRLTLT01NZM156N" },
+};
+
+export const FLUX_RSS = [
+  { nom: "BCE", pays: "XM", url: "https://www.ecb.europa.eu/rss/press.html" },
+  { nom: "Fed", pays: "US", url: "https://www.federalreserve.gov/feeds/press_monetary.xml" },
+  { nom: "Banque d'Angleterre", pays: "GB", url: "https://www.bankofengland.co.uk/rss/news" },
+  { nom: "Banque du Japon", pays: "JP", url: "https://www.boj.or.jp/en/rss/whatsnew.xml" },
+  { nom: "BNS", pays: "CH", url: "https://www.snb.ch/public/rss/en/pressrel" },
+  { nom: "RBI", pays: "IN", url: "https://www.rbi.org.in/pressreleases_rss.xml", max: 5,
+    exclure: /Section 35|Section 56|penalty|Auction|Redemption|licence|cancels|Nagar|Sahakari|Co-operative/i },
+  { nom: "Banque centrale du Brésil", pays: "BR", url: "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/notasImprensa" },
+  { nom: "BRI – discours", pays: null, url: "https://www.bis.org/doclist/cbspeeches.rss" },
+];

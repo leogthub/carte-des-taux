@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carte des taux</title>
+  <meta name="description" content="Carte mondiale des taux directeurs et des taux d'État, avec les dernières annonces des banques centrales.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="marque">
+      <span class="logo">◆</span>
+      <div>
+        <h1>Carte des taux</h1>
+        <p class="sous-titre">Taux directeurs et taux d'État dans le monde</p>
+      </div>
+    </div>
+    <nav class="onglets" aria-label="Vues">
+      <button class="onglet actif" data-vue="carte">Carte</button>
+      <button class="onglet" data-vue="recap">Récap du jour</button>
+    </nav>
+    <div class="maj" id="maj">Chargement…</div>
+  </header>
+
+  <nav class="bandeau" id="bandeau" aria-label="Principaux taux directeurs"></nav>
+
+  <main class="grille" id="vue-carte">
+    <aside class="panneau-news" aria-label="Actualités des banques centrales">
+      <div class="titre-panneau">
+        <h2>Actualités des banques centrales</h2>
+        <span class="pastille-live">● EN CONTINU</span>
+      </div>
+      <div class="outils-news">
+        <input type="search" id="recherche" placeholder="Rechercher (ex. : taux, inflation, Lagarde…)" aria-label="Rechercher dans les actualités">
+        <div class="filtres" id="filtres-region"></div>
+        <div class="filtres" id="filtres"></div>
+      </div>
+      <p class="compteur" id="compteur"></p>
+      <ol class="liste-news" id="news"></ol>
+    </aside>
+
+    <section class="zone-carte">
+      <div id="carte" role="application" aria-label="Carte du monde des taux directeurs"></div>
+      <div class="legende" id="legende"></div>
+      <p class="astuce">Cliquez sur un pays pour ouvrir sa fiche</p>
+
+      <article class="fiche" id="fiche" hidden>
+        <button class="fermer" id="fermer" aria-label="Fermer la fiche">✕</button>
+        <div id="contenu-fiche"></div>
+      </article>
+    </section>
+  </main>
+
+  <main class="recap-page" id="vue-recap" hidden></main>
+
+  <footer class="pied">
+    Sources : BRI (taux directeurs), BCE – ECB Data Portal (courbe euro, taux à 10 ans), FRED / Réserve fédérale de Saint-Louis
+    (Treasuries, taux à 10 ans OCDE), flux RSS des banques centrales. Récaps générés automatiquement à partir des chiffres.
+    Données indicatives, sans valeur de conseil.
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
